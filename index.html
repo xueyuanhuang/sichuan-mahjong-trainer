@@ -644,12 +644,34 @@
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      line-height: 1.6;
     }
     .cheat-body b { color: var(--text); }
+    .cheat-mantra {
+      background: var(--success-bg);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .cheat-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .cheat-examples {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
     .code-tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--card-sub);
+      background: var(--card);
       border: 1px solid var(--border);
       padding: 1px 5px;
       border-radius: 4px;
@@ -760,26 +782,48 @@
     <!-- Built-in Mobile Cheat Sheet -->
     <details class="cheatsheet">
       <summary>
-        <span>📖 5秒看叫速查口诀（点此展开/收起）</span>
+        <span>📖 7张母形闭环口诀 & 实战防漏手册</span>
         <span style="color:var(--muted);font-size:12px;">展开 ▾</span>
       </summary>
       <div class="cheat-body">
-        <div>
-          <b>1. 暗刻两刀法（7张有暗刻 100% 不漏）：</b><br/>
-          看到 3 张一样的（如 <span class="code-tag">222</span>）：① <b>拔 3 张</b>看剩 4 张听什么；② <b>扣 2 张当将</b>，留 1 张在里面看剩 5 张听什么。两刀合起来即为全部叫口。
+        <div class="cheat-mantra">
+          <b>⚡ 一句话总口诀（7张母形 100% 闭环）：</b><br/>
+          • <b>有暗刻（暗刻两刀）</b>：拔 3 张看 4 张 ＋ 扣 2 张看 5 张<br/>
+          • <b>没暗刻（一扣一剥）</b>：扣对子看 5 张 ＋ 剥两顺看单吊
         </div>
-        <div>
-          <b>2. 剩 5 张左右消：</b><br/>
-          定完将剩 5 张时，<b>从最左消一顺</b>看右边搭子 ＋ <b>从最右消一顺</b>看左边搭子（如 <span class="code-tag">23345</span> 左消听 <span class="code-tag">4</span>，右消补抓 <span class="code-tag">1,4</span>）。剩一对别忘<b>双碰对倒</b>。
+
+        <div class="cheat-box">
+          <b>一、有暗刻时：「暗刻两刀法」（数学上 100% 不漏）</b><br/>
+          看到 3 张一样的（如 <span class="code-tag">222</span>），只切固定两刀：<br/>
+          ① <b>第一刀（拔 3 张）</b>：拿走刻子，看剩 4 张听什么；<br/>
+          ② <b>第二刀（扣 2 张当将）</b>：留 1 张在里面，看剩 5 张听什么。<br/>
+          <span style="font-size:12px;">例：<span class="code-tag">2223456</span> → 拔 <span class="code-tag">222</span> 剩 <span class="code-tag">3456</span> 吊 <b>3,6</b> ＋ 扣 <span class="code-tag">22</span> 剩 <span class="code-tag">23456</span> 听 <b>1,4,7</b> ＝ <b>1,3,4,6,7</b>。</span>
         </div>
-        <div>
-          <b>3. 四张尾牌三胞胎防错：</b><br/>
-          <span class="code-tag">2234</span> 听 <b>2,5</b> ｜ <span class="code-tag">2344</span> 听 <b>1,4</b> ｜ <span class="code-tag">2334</span>（夹中间）<b>只单吊 3</b>！<br/>
-          常见母形：<span class="code-tag">2345</span> 吊 2,5 ｜ <span class="code-tag">2223</span> 听 1,3,4 ｜ <span class="code-tag">2223456</span> 听 1,3,4,6,7。
+
+        <div class="cheat-box">
+          <b>二、没暗刻时：「有对扣对 ＋ 剥两顺找单吊」（一扣一剥）</b><br/>
+          原理：第 8 张成胡时，将对要么来自<b>手里现成对子</b>，要么来自<b>单牌凑对（单吊）</b>：<br/>
+          • <b>第一步（有对扣对，看剩 5 张找搭子）</b>：轮流按住手里的 1~2 个对子当将，剩 5 张用「左消一顺 / 右消一顺」找两张搭子（两面、嵌边、双碰对倒；无对子直接跳第二步）。<br/>
+          • <b>第二步（剥掉两顺，看剩 1 张找单吊）</b>：不管对子，划掉 2 副顺子，孤零零剩哪 1 张就补哪张单吊！<br/>
+          <span style="font-size:12px;">💡 两个秒认顺子整块：剥一顺后剩<b>四连 <span class="code-tag">2345</span></b> 直接吊两头 <b>2,5</b>；见<b>三连对 <span class="code-tag">223344</span></b>（一杯口＝<span class="code-tag">234+234</span>）直接整块划掉看剩张。</span>
+          <ol class="cheat-examples">
+            <li>
+              <b>1 对漏叫王 <span class="code-tag">2345567</span></b>：扣 <span class="code-tag">55</span> 剩 <span class="code-tag">234+67</span> 听 <b>5,8</b> ＋ 右剥 <span class="code-tag">567</span> 剩四连 <span class="code-tag">2345</span> 吊 <b>2,5</b> → 合并 <b>2, 5, 8</b>（只扣将不剥顺必漏 2！）
+            </li>
+            <li>
+              <b>2 对交错形 <span class="code-tag">2334456</span></b>：扣 <span class="code-tag">33</span> 右消 <span class="code-tag">456</span> 剩 <span class="code-tag">24</span> 听 <b>3</b>（扣 <span class="code-tag">44</span> 不通）＋ 左剥 <span class="code-tag">234</span> 剩四连 <span class="code-tag">3456</span> 吊 <b>3,6</b> → 合并 <b>3, 6</b>
+            </li>
+            <li>
+              <b>0 对连张形 <span class="code-tag">1234678</span> / <span class="code-tag">2345678</span></b>：跳过第一步直接剥两顺 → <span class="code-tag">1234678</span> 剥 <span class="code-tag">678</span> 剩 <span class="code-tag">1234</span> 听 <b>1,4</b>；<span class="code-tag">2345678</span> 隔三格吊头中尾 <b>2,5,8</b>。
+            </li>
+          </ol>
         </div>
-        <div>
-          <b>4. 川麻 13 张实战盲区：</b><br/>
-          两门呈 <span class="code-tag">5张 + 8张</span> 时警惕<b>跨门双将转换</b>（两门同时下叫）；13 张无碰杠时顺手数对子防<b>七对 / 龙七对</b>。
+
+        <div class="cheat-box">
+          <b>三、基本功防呆 & 13 张实战盲区</b><br/>
+          • <b>剩 5 张左右消</b>：左消一顺看右 ＋ 右消一顺看左（如 <span class="code-tag">23345</span> 左消听 <b>4</b>，右消补抓 <b>1,4</b>）。<br/>
+          • <b>4 张尾牌三胞胎</b>：<span class="code-tag">2234</span> 听 <b>2,5</b> ｜ <span class="code-tag">2344</span> 听 <b>1,4</b> ｜ <span class="code-tag">2334</span>（对夹中间）<b>只单吊 3</b>！<br/>
+          • <b>13 张实战盲区</b>：两门呈 <span class="code-tag">5张 + 8张</span> 警惕<b>跨门双将转换</b>（两门同听）；13 张无碰杠顺手数对子防<b>七对 / 龙七对</b>。
         </div>
       </div>
     </details>
@@ -1721,11 +1765,28 @@
           const title = info.sp.dragonCount > 0 ? '龙七对拆法' : '七对拆法';
           parts.push(`<div><b>${title}：</b>${info.sp.pairs.map(formatGroup).join(' ')}</div>`);
         }
+        let methodTip = '';
+        if (state.hand.length === 7) {
+          const tripTiles = [];
+          const pairTiles = [];
+          for (let i = 0; i < 27; i++) {
+            if (state.counts[i] >= 3) tripTiles.push(tileName(i));
+            else if (state.counts[i] === 2) pairTiles.push(tileName(i));
+          }
+          if (tripTiles.length > 0) {
+            methodTip = `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);">💡 <b>本题套路（暗刻两刀）</b>：含暗刻 ${tripTiles.join('、')} → ① 拔3张看4张 ＋ ② 扣2张当将看5张</div>`;
+          } else if (pairTiles.length > 0) {
+            methodTip = `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);">💡 <b>本题套路（一扣一剥）</b>：无暗刻 → ① 扣对子(${pairTiles.join('、')})看5张 ＋ ② 剥两顺找单吊</div>`;
+          } else {
+            methodTip = `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);">💡 <b>本题套路（无对连张）</b>：0对子跳过第一步 → 直接剥两副顺子看单吊</div>`;
+          }
+        }
         detailEl.innerHTML = `
           <div style="margin-bottom:4px;color:var(--muted);font-size:12px;">
             摸 <b>${tileName(cur)}</b> · 牌山剩 ${info.remain} 张 · ${info.type}
           </div>
           ${parts.join('')}
+          ${methodTip}
         `;
       }
     }
