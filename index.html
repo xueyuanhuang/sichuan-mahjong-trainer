@@ -57,7 +57,7 @@
 
     body {
       margin: 0;
-      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 16px);
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 20px);
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -87,18 +87,9 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-weight: 700;
       font-size: 17px;
-    }
-    .brand-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
     }
     .header-actions {
       display: flex;
@@ -110,7 +101,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -118,6 +109,11 @@
     .icon-btn.active {
       border-color: var(--primary);
       color: var(--primary);
+    }
+    .icon-btn.warn-badge {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--warning);
     }
 
     /* Mode Tabs */
@@ -158,7 +154,8 @@
     .stats-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       font-variant-numeric: tabular-nums;
     }
     .stat-item strong {
@@ -181,24 +178,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       margin-bottom: 10px;
       font-size: 12px;
-      color: rgba(236, 253, 245, 0.85);
-      min-height: 20px;
+      color: rgba(236, 253, 245, 0.88);
+      min-height: 22px;
     }
     .dingque-pill {
-      background: rgba(220, 38, 38, 0.9);
+      background: rgba(220, 38, 38, 0.92);
       color: #fff;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
-      letter-spacing: 0.5px;
+    }
+    .drill-pill {
+      background: rgba(245, 158, 11, 0.95);
+      color: #1c1917;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
     }
     .timer-readout {
       font-variant-numeric: tabular-nums;
       font-weight: 700;
       font-size: 13px;
+      white-space: nowrap;
     }
     .timer-bar-wrap {
       height: 4px;
@@ -267,6 +277,10 @@
       font-size: 12px;
       padding: 2px 6px;
       cursor: pointer;
+    }
+    .text-btn.danger-confirm {
+      color: var(--error);
+      font-weight: 700;
     }
     .picker-suit-row {
       display: grid;
@@ -419,6 +433,192 @@
       line-height: 1.6;
     }
 
+    /* History & Mistake Book Card */
+    .history-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hist-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .hist-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hist-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .hist-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .filter-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--success-bg);
+    }
+    .drill-start-btn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drill-start-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hist-empty {
+      padding: 22px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--card-sub);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+    .hist-item {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hist-item.active-playing {
+      border-color: var(--primary);
+    }
+    .hist-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hist-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-mode {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .tag-miss {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .tag-fixed {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px dashed var(--success);
+    }
+    .hist-hand-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .suit-chip-0 { color: #dc2626; }
+    .suit-chip-1 { color: #2563eb; }
+    .suit-chip-2 { color: #059669; }
+    html.dark .suit-chip-0 { color: #f87171; }
+    html.dark .suit-chip-1 { color: #60a5fa; }
+    html.dark .suit-chip-2 { color: #34d399; }
+
+    .hist-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hist-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn.primary {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     /* Cheat Sheet Accordion */
     details.cheatsheet {
       background: var(--card);
@@ -463,12 +663,12 @@
 <body>
   <div class="container">
     <!-- Top Header -->
-    <header class="header">
+    <header class="header" id="top-anchor">
       <div class="brand">
         <span>🀄 川麻看下叫</span>
-        <span class="brand-badge">专项训练</span>
       </div>
       <div class="header-actions">
+        <button id="jump-mistakes-btn" class="icon-btn" type="button">📕 错题 0</button>
         <button id="timer-toggle" class="icon-btn active" type="button">⏱ 限时开</button>
         <button id="theme-toggle" class="icon-btn" type="button">🌓</button>
       </div>
@@ -485,19 +685,20 @@
     <!-- Stats Strip -->
     <div class="stats-bar">
       <div class="stats-group">
-        <span class="stat-item">当前连对 <strong id="stat-streak">0</strong></span>
+        <span class="stat-item">连对 <strong id="stat-streak">0</strong></span>
         <span class="stat-item">最高 <strong id="stat-best">0</strong></span>
         <span class="stat-item" id="stat-rate">正确率 0/0</span>
       </div>
-      <button id="reset-stats" class="text-btn" type="button">重置记录</button>
+      <button id="reset-stats" class="text-btn" type="button">重置统计</button>
     </div>
 
     <!-- Mahjong Hand Felt Board -->
     <section class="board">
       <div class="board-top">
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
           <span id="mode-desc">7张同色 · 目标 5 秒找齐</span>
           <span id="dingque-badge" class="dingque-pill hidden"></span>
+          <span id="drill-badge" class="drill-pill hidden" title="点击退出刷错题"></span>
         </div>
         <span id="timer-text" class="timer-readout">0.0s</span>
       </div>
@@ -529,6 +730,31 @@
       <div id="verdict-line" class="verdict-line"></div>
       <div id="wait-pills" class="pills-wrap"></div>
       <div id="decomp-detail" class="decomp-box"></div>
+    </section>
+
+    <!-- Local History & Mistake Book Card -->
+    <section class="history-card" id="history-section">
+      <div class="hist-tabs">
+        <button id="tab-wrong" class="hist-tab active" type="button">📕 错题本 (0)</button>
+        <button id="tab-all" class="hist-tab" type="button">🗂 全部做过 (0)</button>
+      </div>
+
+      <div class="hist-toolbar">
+        <div class="filter-pills" id="hist-mode-filters">
+          <button data-fmode="all" class="filter-pill active" type="button">全部</button>
+          <button data-fmode="7" class="filter-pill" type="button">7张</button>
+          <button data-fmode="10" class="filter-pill" type="button">10张</button>
+          <button data-fmode="13pure" class="filter-pill" type="button">13清</button>
+          <button data-fmode="13real" class="filter-pill" type="button">13实</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="drill-mistakes-btn" class="drill-start-btn" type="button">🔥 连刷错题</button>
+          <button id="clear-history-btn" class="text-btn" type="button">清空</button>
+        </div>
+      </div>
+
+      <div id="hist-list" class="hist-list"></div>
+      <button id="hist-more-btn" class="btn-secondary hidden" type="button" style="padding:9px;font-size:12px;">加载更多记录</button>
     </section>
 
     <!-- Built-in Mobile Cheat Sheet -->
@@ -567,6 +793,7 @@
     ];
     const CN_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
     const TIME_TARGETS = { '7': 5.0, '10': 8.0, '13pure': 12.0, '13real': 10.0 };
+    const MODE_SHORT = { '7': '7张', '10': '10张', '13pure': '13清', '13real': '13实' };
     const MODE_LABELS = {
       '7': '7张母形 · 目标 5 秒找齐',
       '10': '10张同色复合 · 目标 8 秒',
@@ -586,12 +813,27 @@
       persisted = { ...persisted, ...raw };
     } catch (_) {}
 
+    let historyList = [];
+    try {
+      const rawHist = JSON.parse(localStorage.getItem('cm_history_v1') || '[]');
+      if (Array.isArray(rawHist)) historyList = rawHist;
+    } catch (_) {}
+
     function saveStats() {
       try { localStorage.setItem('cm_stats', JSON.stringify(persisted)); } catch (_) {}
     }
 
+    function saveHistory() {
+      try { localStorage.setItem('cm_history_v1', JSON.stringify(historyList)); } catch (_) {}
+    }
+
+    function makePuzzleKey(mode, hand, missingSuit) {
+      return `${mode}|${missingSuit === null || missingSuit === undefined ? -1 : missingSuit}|${hand.join(',')}`;
+    }
+
     let state = {
       mode: '7',
+      currentKey: '',
       hand: [],
       counts: new Array(27).fill(0),
       activeSuits: [0],
@@ -603,11 +845,36 @@
       activeInspectTile: null,
       startTime: 0,
       elapsedSec: 0,
-      rafId: null
+      rafId: null,
+      // Mistake / History state
+      drillMistakes: false,
+      replayBanner: '',
+      histTab: 'wrong',     // 'wrong' | 'all'
+      histModeFilter: 'all',
+      histLimit: 30,
+      confirmClearHist: false,
+      confirmResetStats: false
     };
 
     function tileName(idx) {
       return `${(idx % 9) + 1}${SUITS[Math.floor(idx / 9)].name}`;
+    }
+
+    function formatHandChipsHTML(hand, missingSuit) {
+      const groups = [[], [], []];
+      for (const t of hand) {
+        groups[Math.floor(t / 9)].push((t % 9) + 1);
+      }
+      const parts = [];
+      for (let s = 0; s < 3; s++) {
+        if (groups[s].length > 0) {
+          parts.push(`<span class="suit-chip-${s}">${groups[s].join('')}${SUITS[s].name}</span>`);
+        }
+      }
+      if (missingSuit !== null && missingSuit !== undefined) {
+        parts.push(`<span class="tag tag-mode">缺${SUITS[missingSuit].name}</span>`);
+      }
+      return parts.join(' ');
     }
 
     function renderTileSVG(idx) {
@@ -988,20 +1255,21 @@
       }
     }
 
-    function startNewRound(newMode = state.mode) {
+    function applyPuzzleToState(mode, hand, activeSuits, missingSuit, waits, replayLabel = '') {
       stopTimer();
-      state.mode = newMode;
-      const puz = generatePuzzle(newMode);
-      state.hand = puz.hand;
+      state.mode = mode;
+      state.hand = [...hand];
       state.counts = new Array(27).fill(0);
-      for (const t of puz.hand) state.counts[t]++;
-      state.activeSuits = puz.activeSuits;
-      state.missingSuit = puz.missingSuit;
-      state.waits = puz.waits;
+      for (const t of state.hand) state.counts[t]++;
+      state.activeSuits = [...activeSuits];
+      state.missingSuit = missingSuit;
+      state.waits = waits;
+      state.currentKey = makePuzzleKey(mode, state.hand, missingSuit);
       state.selected = new Set();
       state.submitted = false;
       state.hintShown = false;
       state.activeInspectTile = null;
+      state.replayBanner = replayLabel;
       state.startTime = performance.now();
       state.elapsedSec = 0;
 
@@ -1011,22 +1279,278 @@
       }
     }
 
-    function renderAll() {
-      document.querySelectorAll('.mode-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === state.mode);
+    function startNewRound(newMode = state.mode) {
+      state.drillMistakes = false;
+      const puz = generatePuzzle(newMode);
+      applyPuzzleToState(newMode, puz.hand, puz.activeSuits, puz.missingSuit, puz.waits, '');
+    }
+
+    function loadEntryForRedo(entry, asDrill = false) {
+      state.drillMistakes = asDrill;
+      const waits = computeAllWaits(entry.hand);
+      const activeSuits = entry.activeSuits && entry.activeSuits.length
+        ? entry.activeSuits
+        : [...new Set(entry.hand.map(t => Math.floor(t / 9)))].sort((a, b) => a - b);
+      applyPuzzleToState(
+        entry.mode,
+        entry.hand,
+        activeSuits,
+        entry.missingSuit,
+        waits,
+        asDrill ? '' : '📌 历史题目重做'
+      );
+      document.getElementById('top-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function loadEntryForInspect(entry) {
+      stopTimer();
+      state.drillMistakes = false;
+      state.mode = entry.mode;
+      state.hand = [...entry.hand];
+      state.counts = new Array(27).fill(0);
+      for (const t of state.hand) state.counts[t]++;
+      state.activeSuits = entry.activeSuits && entry.activeSuits.length
+        ? [...entry.activeSuits]
+        : [...new Set(entry.hand.map(t => Math.floor(t / 9)))].sort((a, b) => a - b);
+      state.missingSuit = entry.missingSuit;
+      state.waits = computeAllWaits(state.hand);
+      state.currentKey = entry.key;
+      state.selected = new Set(entry.lastSelected || []);
+      state.submitted = true;
+      state.hintShown = false;
+      state.activeInspectTile = null;
+      state.elapsedSec = entry.elapsedSec || 0;
+      state.replayBanner = '🔎 查看历史解析';
+      renderAll();
+      document.getElementById('top-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getMistakeCandidates() {
+      const fMode = state.histModeFilter;
+      const allWrong = historyList.filter(e => e.everWrong && (fMode === 'all' || e.mode === fMode));
+      const unfixed = allWrong.filter(e => !e.lastOk);
+      return { unfixed, allWrong };
+    }
+
+    function nextMistakeDrill() {
+      const { unfixed, allWrong } = getMistakeCandidates();
+      const pool = unfixed.length > 0 ? unfixed : allWrong;
+      if (pool.length === 0) {
+        state.drillMistakes = false;
+        startNewRound(state.mode);
+        return;
+      }
+      const others = pool.filter(e => e.key !== state.currentKey);
+      const pick = (others.length > 0 ? others : pool)[randInt(0, (others.length > 0 ? others : pool).length - 1)];
+      loadEntryForRedo(pick, true);
+    }
+
+    function recordHistoryOnSubmit(missedList, wrongList) {
+      const isPerfect = missedList.length === 0 && wrongList.length === 0;
+      const key = state.currentKey || makePuzzleKey(state.mode, state.hand, state.missingSuit);
+      const idx = historyList.findIndex(e => e.key === key);
+      const elapsed = Number(state.elapsedSec.toFixed(1));
+
+      if (idx >= 0) {
+        const existing = historyList[idx];
+        existing.attempts = (existing.attempts || 1) + 1;
+        existing.everWrong = Boolean(existing.everWrong || !isPerfect);
+        existing.lastOk = isPerfect;
+        existing.lastSelected = [...state.selected];
+        existing.missed = missedList;
+        existing.wrong = wrongList;
+        existing.elapsedSec = elapsed;
+        existing.ts = Date.now();
+        // Move updated item to top
+        historyList.splice(idx, 1);
+        historyList.unshift(existing);
+      } else {
+        historyList.unshift({
+          key,
+          mode: state.mode,
+          hand: [...state.hand],
+          activeSuits: [...state.activeSuits],
+          missingSuit: state.missingSuit,
+          waits: [...state.waits.keys()],
+          lastSelected: [...state.selected],
+          missed: missedList,
+          wrong: wrongList,
+          everWrong: !isPerfect,
+          lastOk: isPerfect,
+          attempts: 1,
+          elapsedSec: elapsed,
+          ts: Date.now()
+        });
+        if (historyList.length > 500) historyList.length = 500;
+      }
+      saveHistory();
+    }
+
+    function formatTimeAgo(ts) {
+      const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diff < 60) return '刚刚';
+      if (diff < 3600) return `${Math.floor(diff / 60)}分钟前`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}小时前`;
+      return `${Math.floor(diff / 86400)}天前`;
+    }
+
+    function renderHistoryPanel() {
+      const totalAll = historyList.length;
+      const wrongAll = historyList.filter(e => e.everWrong);
+      const unfixedCount = wrongAll.filter(e => !e.lastOk).length;
+
+      // Top header badge
+      const jumpBtn = document.getElementById('jump-mistakes-btn');
+      jumpBtn.textContent = unfixedCount > 0 ? `📕 待练 ${unfixedCount}` : `📕 错题 ${wrongAll.length}`;
+      jumpBtn.classList.toggle('warn-badge', unfixedCount > 0);
+
+      // Tabs
+      const tabWrong = document.getElementById('tab-wrong');
+      const tabAll = document.getElementById('tab-all');
+      tabWrong.textContent = unfixedCount > 0
+        ? `📕 错题本 (待练${unfixedCount}/${wrongAll.length})`
+        : `📕 错题本 (${wrongAll.length})`;
+      tabAll.textContent = `🗂 全部做过 (${totalAll})`;
+      tabWrong.classList.toggle('active', state.histTab === 'wrong');
+      tabAll.classList.toggle('active', state.histTab === 'all');
+
+      // Mode filter pills
+      document.querySelectorAll('#hist-mode-filters .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fmode === state.histModeFilter);
       });
 
-      document.getElementById('mode-desc').textContent = MODE_LABELS[state.mode];
+      // Filtered items
+      let filtered = state.histTab === 'wrong'
+        ? wrongAll.slice().sort((a, b) => {
+            if (a.lastOk !== b.lastOk) return a.lastOk ? 1 : -1; // unfixed first
+            return b.ts - a.ts;
+          })
+        : historyList.slice();
+
+      if (state.histModeFilter !== 'all') {
+        filtered = filtered.filter(e => e.mode === state.histModeFilter);
+      }
+
+      const drillBtn = document.getElementById('drill-mistakes-btn');
+      const { allWrong: modeWrong } = getMistakeCandidates();
+      drillBtn.disabled = modeWrong.length === 0;
+      drillBtn.classList.toggle('hidden', state.histTab !== 'wrong');
+
+      const clearBtn = document.getElementById('clear-history-btn');
+      clearBtn.textContent = state.confirmClearHist
+        ? (state.histTab === 'wrong' ? '确认清空错题?' : '确认清空全部?')
+        : (state.histTab === 'wrong' ? '清空错题' : '清空全部');
+      clearBtn.classList.toggle('danger-confirm', state.confirmClearHist);
+
+      const listEl = document.getElementById('hist-list');
+      const moreBtn = document.getElementById('hist-more-btn');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const emptyMsg = state.histTab === 'wrong'
+          ? (totalAll === 0 ? '还没有做题记录，先在上方做几道题吧！' : '太稳了！当前筛选下没有错题记录 🎉')
+          : '当前筛选下暂无做题记录';
+        listEl.innerHTML = `<div class="hist-empty">${emptyMsg}</div>`;
+        moreBtn.classList.add('hidden');
+        return;
+      }
+
+      const slice = filtered.slice(0, state.histLimit);
+      for (const item of slice) {
+        const row = document.createElement('div');
+        row.className = 'hist-item' + (item.key === state.currentKey ? ' active-playing' : '');
+
+        let statusTag = '';
+        if (!item.lastOk) {
+          const parts = [];
+          if (item.missed && item.missed.length) parts.push(`漏${item.missed.length}口`);
+          if (item.wrong && item.wrong.length) parts.push(`错${item.wrong.length}张`);
+          statusTag = `<span class="tag tag-miss">⚠️ ${parts.join('·') || '待重练'}</span>`;
+        } else if (item.everWrong) {
+          statusTag = `<span class="tag tag-fixed">✓ 已订正</span>`;
+        } else {
+          statusTag = `<span class="tag tag-ok">✓ 全对</span>`;
+        }
+
+        const waitsText = (item.waits || []).map(tileName).join('、');
+        const missedHint = (!item.lastOk && item.missed && item.missed.length)
+          ? ` · <span style="color:var(--warning);font-weight:600;">漏: ${item.missed.map(tileName).join('、')}</span>`
+          : '';
+
+        const removeBtnHTML = state.histTab === 'wrong'
+          ? `<button class="mini-btn" data-act="remove-wrong" type="button" title="从错题本移除">移出</button>`
+          : '';
+
+        row.innerHTML = `
+          <div class="hist-item-top">
+            <div class="hist-badges">
+              <span class="tag tag-mode">${MODE_SHORT[item.mode] || item.mode}</span>
+              ${statusTag}
+              <span>练过 ${item.attempts || 1} 次 · ${item.elapsedSec || 0}s</span>
+            </div>
+            <span>${formatTimeAgo(item.ts)}</span>
+          </div>
+          <div class="hist-hand-line">${formatHandChipsHTML(item.hand, item.missingSuit)}</div>
+          <div class="hist-meta-row">
+            <div>正解 (${(item.waits || []).length}口)：<b style="color:var(--text);">${waitsText}</b>${missedHint}</div>
+            <div class="hist-actions">
+              <button class="mini-btn" data-act="inspect" type="button">看解析</button>
+              <button class="mini-btn primary" data-act="redo" type="button">重做</button>
+              ${removeBtnHTML}
+            </div>
+          </div>
+        `;
+
+        row.querySelector('[data-act="redo"]').addEventListener('click', () => loadEntryForRedo(item, false));
+        row.querySelector('[data-act="inspect"]').addEventListener('click', () => loadEntryForInspect(item));
+        const rmBtn = row.querySelector('[data-act="remove-wrong"]');
+        if (rmBtn) {
+          rmBtn.addEventListener('click', () => {
+            item.everWrong = false;
+            saveHistory();
+            renderHistoryPanel();
+          });
+        }
+        listEl.appendChild(row);
+      }
+
+      if (filtered.length > state.histLimit) {
+        moreBtn.textContent = `加载更多（剩余 ${filtered.length - state.histLimit} 题）`;
+        moreBtn.classList.remove('hidden');
+      } else {
+        moreBtn.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === state.mode && !state.drillMistakes);
+      });
+
+      document.getElementById('mode-desc').textContent = state.replayBanner || MODE_LABELS[state.mode];
       document.getElementById('stat-streak').textContent = persisted.streak;
       document.getElementById('stat-best').textContent = persisted.best;
       document.getElementById('stat-rate').textContent = `正确率 ${persisted.ok}/${persisted.total}`;
 
+      const resetBtn = document.getElementById('reset-stats');
+      resetBtn.textContent = state.confirmResetStats ? '确认重置?' : '重置统计';
+      resetBtn.classList.toggle('danger-confirm', state.confirmResetStats);
+
       const dq = document.getElementById('dingque-badge');
-      if (state.missingSuit !== null) {
+      if (state.missingSuit !== null && state.missingSuit !== undefined) {
         dq.textContent = `定缺 ${SUITS[state.missingSuit].name}`;
         dq.classList.remove('hidden');
       } else {
         dq.classList.add('hidden');
+      }
+
+      const drillPill = document.getElementById('drill-badge');
+      if (state.drillMistakes) {
+        const { unfixed } = getMistakeCandidates();
+        drillPill.textContent = `🔥 刷错题中(待订正${unfixed.length}) ✕`;
+        drillPill.classList.remove('hidden');
+      } else {
+        drillPill.classList.add('hidden');
       }
 
       updateTimerDOM();
@@ -1053,7 +1577,6 @@
         hintEl.classList.add('hidden');
       }
 
-      // Picker prompt
       document.getElementById('picker-prompt').textContent = state.submitted
         ? '点击标色麻将牌查看对应胡牌拆解：'
         : `点选所有下叫的牌（已选 ${state.selected.size} 张）：`;
@@ -1115,9 +1638,15 @@
         pickerEl.appendChild(row);
       }
 
-      // Main button switches from "提交核对" to "下一题 →" right in thumb zone!
       const mainBtn = document.getElementById('main-action-btn');
-      mainBtn.textContent = state.submitted ? '下一题 →' : '提交核对';
+      if (!state.submitted) {
+        mainBtn.textContent = '提交核对';
+      } else if (state.drillMistakes) {
+        const { unfixed } = getMistakeCandidates();
+        mainBtn.textContent = unfixed.length > 0 ? `下一道错题 (剩${unfixed.length}) →` : '错题已清空 · 下一题 →';
+      } else {
+        mainBtn.textContent = '下一题 →';
+      }
 
       const expCard = document.getElementById('explain-card');
       if (!state.submitted) {
@@ -1126,6 +1655,8 @@
         expCard.classList.remove('hidden');
         renderExplain();
       }
+
+      renderHistoryPanel();
     }
 
     function formatGroup(tiles) {
@@ -1151,7 +1682,7 @@
         if (missed > 0) msg.push(`漏掉 ${missed} 口`);
         if (wrong > 0) msg.push(`错选 ${wrong} 张`);
         vLine.className = 'verdict-line verdict-warn';
-        vLine.innerHTML = `<span>⚠️ ${msg.join('，')}（正确共 ${state.waits.size} 口）</span>${timeTag}`;
+        vLine.innerHTML = `<span>⚠️ ${msg.join('，')}（已自动收入错题本）</span>${timeTag}`;
       }
 
       if (state.activeInspectTile === null || !state.waits.has(state.activeInspectTile)) {
@@ -1204,11 +1735,13 @@
       state.elapsedSec = (performance.now() - state.startTime) / 1000;
       state.submitted = true;
       persisted.total++;
-      let missed = 0, wrong = 0;
-      for (const w of state.waits.keys()) if (!state.selected.has(w)) missed++;
-      for (const s of state.selected) if (!state.waits.has(s)) wrong++;
 
-      if (missed === 0 && wrong === 0) {
+      const missedList = [];
+      const wrongList = [];
+      for (const w of state.waits.keys()) if (!state.selected.has(w)) missedList.push(w);
+      for (const s of state.selected) if (!state.waits.has(s)) wrongList.push(s);
+
+      if (missedList.length === 0 && wrongList.length === 0) {
         persisted.streak++;
         persisted.ok++;
         if (persisted.streak > persisted.best) persisted.best = persisted.streak;
@@ -1216,17 +1749,23 @@
         persisted.streak = 0;
       }
       saveStats();
+      recordHistoryOnSubmit(missedList, wrongList);
       renderAll();
     }
 
-    // Bindings
+    // --- Event Bindings ---
     document.querySelectorAll('.mode-btn').forEach(b => {
       b.addEventListener('click', () => startNewRound(b.dataset.mode));
     });
 
     document.getElementById('main-action-btn').addEventListener('click', () => {
-      if (!state.submitted) submitAnswer();
-      else startNewRound(state.mode);
+      if (!state.submitted) {
+        submitAnswer();
+      } else if (state.drillMistakes) {
+        nextMistakeDrill();
+      } else {
+        startNewRound(state.mode);
+      }
     });
 
     document.getElementById('hint-btn').addEventListener('click', () => {
@@ -1234,13 +1773,83 @@
       renderAll();
     });
 
-    document.getElementById('skip-btn').addEventListener('click', () => startNewRound(state.mode));
+    document.getElementById('skip-btn').addEventListener('click', () => {
+      if (state.drillMistakes) nextMistakeDrill();
+      else startNewRound(state.mode);
+    });
 
     document.getElementById('clear-btn').addEventListener('click', () => {
       if (!state.submitted) {
         state.selected.clear();
         renderAll();
       }
+    });
+
+    document.getElementById('drill-badge').addEventListener('click', () => {
+      state.drillMistakes = false;
+      renderAll();
+    });
+
+    document.getElementById('jump-mistakes-btn').addEventListener('click', () => {
+      state.histTab = 'wrong';
+      renderHistoryPanel();
+      document.getElementById('history-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('tab-wrong').addEventListener('click', () => {
+      state.histTab = 'wrong';
+      state.histLimit = 30;
+      state.confirmClearHist = false;
+      renderHistoryPanel();
+    });
+
+    document.getElementById('tab-all').addEventListener('click', () => {
+      state.histTab = 'all';
+      state.histLimit = 30;
+      state.confirmClearHist = false;
+      renderHistoryPanel();
+    });
+
+    document.querySelectorAll('#hist-mode-filters .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.histModeFilter = btn.dataset.fmode;
+        state.histLimit = 30;
+        renderHistoryPanel();
+      });
+    });
+
+    document.getElementById('drill-mistakes-btn').addEventListener('click', () => {
+      const { allWrong } = getMistakeCandidates();
+      if (allWrong.length === 0) return;
+      state.drillMistakes = true;
+      nextMistakeDrill();
+    });
+
+    document.getElementById('hist-more-btn').addEventListener('click', () => {
+      state.histLimit += 40;
+      renderHistoryPanel();
+    });
+
+    let clearHistTimer = null;
+    document.getElementById('clear-history-btn').addEventListener('click', () => {
+      if (!state.confirmClearHist) {
+        state.confirmClearHist = true;
+        renderHistoryPanel();
+        clearTimeout(clearHistTimer);
+        clearHistTimer = setTimeout(() => {
+          state.confirmClearHist = false;
+          renderHistoryPanel();
+        }, 3000);
+        return;
+      }
+      state.confirmClearHist = false;
+      if (state.histTab === 'wrong') {
+        for (const item of historyList) item.everWrong = false;
+      } else {
+        historyList = [];
+      }
+      saveHistory();
+      renderHistoryPanel();
     });
 
     document.getElementById('timer-toggle').addEventListener('click', () => {
@@ -1260,7 +1869,19 @@
       try { localStorage.setItem('cm_theme', isDark ? 'dark' : 'light'); } catch (_) {}
     });
 
+    let resetStatsTimer = null;
     document.getElementById('reset-stats').addEventListener('click', () => {
+      if (!state.confirmResetStats) {
+        state.confirmResetStats = true;
+        renderAll();
+        clearTimeout(resetStatsTimer);
+        resetStatsTimer = setTimeout(() => {
+          state.confirmResetStats = false;
+          renderAll();
+        }, 3000);
+        return;
+      }
+      state.confirmResetStats = false;
       persisted.streak = 0;
       persisted.best = 0;
       persisted.ok = 0;
