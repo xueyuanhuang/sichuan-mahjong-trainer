@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="川麻练叫" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>川麻看下叫练习器</title>
+  <style>
+    :root {
+      --bg: #f3f5f4;
+      --card: #ffffff;
+      --card-sub: #f8faf9;
+      --border: #dde3e0;
+      --text: #111827;
+      --muted: #5f6b66;
+      --primary: #0f6a43;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --felt: #14532d;
+      --felt-border: #166534;
+    }
+
+    html.dark {
+      --bg: #0b1210;
+      --card: #131e1a;
+      --card-sub: #192823;
+      --border: #263b33;
+      --text: #ecfdf5;
+      --muted: #94a8a0;
+      --primary: #10b981;
+      --primary-fg: #052e16;
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --error: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.18);
+      --felt: #0f3d24;
+      --felt-border: #1b5e38;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 16px);
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Mode Tabs */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mode-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-item strong {
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    /* Hand Felt Board */
+    .board {
+      background: var(--felt);
+      border: 1px solid var(--felt-border);
+      border-radius: 14px;
+      padding: 12px 10px 14px;
+      color: #ecfdf5;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: rgba(236, 253, 245, 0.85);
+      min-height: 20px;
+    }
+    .dingque-pill {
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    .timer-readout {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .timer-bar-wrap {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: #34d399;
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+    .hand-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      width: 100%;
+    }
+    .hand-tile {
+      flex: 1 1 0;
+      max-width: 42px;
+      min-width: 0;
+    }
+    .hand-tile.suit-gap {
+      margin-left: 5px;
+    }
+    .hand-tile svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.28));
+    }
+    .hint-banner {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* Picker Card */
+    .picker-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .picker-suit-row {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+    }
+    .pick-btn {
+      background: var(--card-sub);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 2px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+      min-width: 0;
+    }
+    .pick-btn svg {
+      width: 100%;
+      max-width: 32px;
+      height: auto;
+      display: block;
+    }
+    .pick-label {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pick-btn.selected {
+      border-color: var(--primary);
+      background: var(--success-bg);
+      transform: translateY(-3px);
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.22);
+    }
+    .pick-btn.selected .pick-label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .pick-btn.exhausted {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+    .pick-btn.res-hit {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .pick-btn.res-hit .pick-label {
+      color: var(--success);
+      font-weight: 800;
+    }
+    .pick-btn.res-miss {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+    }
+    .pick-btn.res-miss .pick-label {
+      color: var(--warning);
+      font-weight: 800;
+    }
+    .pick-btn.res-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+    .pick-btn.res-wrong .pick-label {
+      color: var(--error);
+      font-weight: 800;
+    }
+    .pick-btn.res-dim {
+      opacity: 0.35;
+    }
+
+    /* Action Buttons */
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Result & Explanation Card */
+    .explain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .verdict-line {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .verdict-ok { color: var(--success); }
+    .verdict-warn { color: var(--warning); }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .wait-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wait-pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .decomp-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Cheat Sheet Accordion */
+    details.cheatsheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    details.cheatsheet summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.cheatsheet summary::-webkit-details-marker { display: none; }
+    .cheat-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cheat-body b { color: var(--text); }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <span>🀄 川麻看下叫</span>
+        <span class="brand-badge">专项训练</span>
+      </div>
+      <div class="header-actions">
+        <button id="timer-toggle" class="icon-btn active" type="button">⏱ 限时开</button>
+        <button id="theme-toggle" class="icon-btn" type="button">🌓</button>
+      </div>
+    </header>
+
+    <!-- 4 Mode Tabs -->
+    <nav class="mode-grid" id="mode-tabs">
+      <button data-mode="7" class="mode-btn active" type="button">7张母形</button>
+      <button data-mode="10" class="mode-btn" type="button">10张复合</button>
+      <button data-mode="13pure" class="mode-btn" type="button">13张清一色</button>
+      <button data-mode="13real" class="mode-btn" type="button">13张实战</button>
+    </nav>
+
+    <!-- Stats Strip -->
+    <div class="stats-bar">
+      <div class="stats-group">
+        <span class="stat-item">当前连对 <strong id="stat-streak">0</strong></span>
+        <span class="stat-item">最高 <strong id="stat-best">0</strong></span>
+        <span class="stat-item" id="stat-rate">正确率 0/0</span>
+      </div>
+      <button id="reset-stats" class="text-btn" type="button">重置记录</button>
+    </div>
+
+    <!-- Mahjong Hand Felt Board -->
+    <section class="board">
+      <div class="board-top">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="mode-desc">7张同色 · 目标 5 秒找齐</span>
+          <span id="dingque-badge" class="dingque-pill hidden"></span>
+        </div>
+        <span id="timer-text" class="timer-readout">0.0s</span>
+      </div>
+      <div id="timer-bar-wrap" class="timer-bar-wrap">
+        <div id="timer-bar" class="timer-bar"></div>
+      </div>
+      <div id="hand-container" class="hand-row"></div>
+      <div id="hint-text" class="hint-banner hidden"></div>
+    </section>
+
+    <!-- Candidate Waiting Tiles Picker -->
+    <section class="picker-card">
+      <div class="picker-header">
+        <span id="picker-prompt">点选所有能胡的牌（再次点击取消）：</span>
+        <button id="clear-btn" class="text-btn" type="button">清空重选</button>
+      </div>
+      <div id="picker-container" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+
+    <!-- Primary Controls -->
+    <div class="actions-row">
+      <button id="main-action-btn" class="btn-primary" type="button">提交核对</button>
+      <button id="hint-btn" class="btn-secondary" type="button">提示几口</button>
+      <button id="skip-btn" class="btn-secondary" type="button">换题</button>
+    </div>
+
+    <!-- Post-Submit Decomposition Card -->
+    <section id="explain-card" class="explain-card hidden">
+      <div id="verdict-line" class="verdict-line"></div>
+      <div id="wait-pills" class="pills-wrap"></div>
+      <div id="decomp-detail" class="decomp-box"></div>
+    </section>
+
+    <!-- Built-in Mobile Cheat Sheet -->
+    <details class="cheatsheet">
+      <summary>
+        <span>📖 5秒看叫速查口诀（点此展开/收起）</span>
+        <span style="color:var(--muted);font-size:12px;">展开 ▾</span>
+      </summary>
+      <div class="cheat-body">
+        <div>
+          <b>1. 暗刻两刀法（7张有暗刻 100% 不漏）：</b><br/>
+          看到 3 张一样的（如 <span class="code-tag">222</span>）：① <b>拔 3 张</b>看剩 4 张听什么；② <b>扣 2 张当将</b>，留 1 张在里面看剩 5 张听什么。两刀合起来即为全部叫口。
+        </div>
+        <div>
+          <b>2. 剩 5 张左右消：</b><br/>
+          定完将剩 5 张时，<b>从最左消一顺</b>看右边搭子 ＋ <b>从最右消一顺</b>看左边搭子（如 <span class="code-tag">23345</span> 左消听 <span class="code-tag">4</span>，右消补抓 <span class="code-tag">1,4</span>）。剩一对别忘<b>双碰对倒</b>。
+        </div>
+        <div>
+          <b>3. 四张尾牌三胞胎防错：</b><br/>
+          <span class="code-tag">2234</span> 听 <b>2,5</b> ｜ <span class="code-tag">2344</span> 听 <b>1,4</b> ｜ <span class="code-tag">2334</span>（夹中间）<b>只单吊 3</b>！<br/>
+          常见母形：<span class="code-tag">2345</span> 吊 2,5 ｜ <span class="code-tag">2223</span> 听 1,3,4 ｜ <span class="code-tag">2223456</span> 听 1,3,4,6,7。
+        </div>
+        <div>
+          <b>4. 川麻 13 张实战盲区：</b><br/>
+          两门呈 <span class="code-tag">5张 + 8张</span> 时警惕<b>跨门双将转换</b>（两门同时下叫）；13 张无碰杠时顺手数对子防<b>七对 / 龙七对</b>。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const SUITS = [
+      { id: 0, name: '万' },
+      { id: 1, name: '筒' },
+      { id: 2, name: '条' }
+    ];
+    const CN_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+    const TIME_TARGETS = { '7': 5.0, '10': 8.0, '13pure': 12.0, '13real': 10.0 };
+    const MODE_LABELS = {
+      '7': '7张母形 · 目标 5 秒找齐',
+      '10': '10张同色复合 · 目标 8 秒',
+      '13pure': '13张清一色大肚子 · 目标 12 秒',
+      '13real': '13张缺一门实战 · 含跨门与七对'
+    };
+
+    // Theme initialization
+    const savedTheme = localStorage.getItem('cm_theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    let persisted = { streak: 0, best: 0, ok: 0, total: 0, timerOn: true };
+    try {
+      const raw = JSON.parse(localStorage.getItem('cm_stats') || '{}');
+      persisted = { ...persisted, ...raw };
+    } catch (_) {}
+
+    function saveStats() {
+      try { localStorage.setItem('cm_stats', JSON.stringify(persisted)); } catch (_) {}
+    }
+
+    let state = {
+      mode: '7',
+      hand: [],
+      counts: new Array(27).fill(0),
+      activeSuits: [0],
+      missingSuit: null,
+      waits: new Map(),
+      selected: new Set(),
+      submitted: false,
+      hintShown: false,
+      activeInspectTile: null,
+      startTime: 0,
+      elapsedSec: 0,
+      rafId: null
+    };
+
+    function tileName(idx) {
+      return `${(idx % 9) + 1}${SUITS[Math.floor(idx / 9)].name}`;
+    }
+
+    function renderTileSVG(idx) {
+      const s = Math.floor(idx / 9);
+      const r = (idx % 9) + 1;
+      let inner = '';
+
+      if (s === 0) {
+        inner = `
+          <text x="17" y="19.5" text-anchor="middle" fill="#1e293b" font-size="15.5" font-weight="800" font-family="Songti SC, STSong, serif">${CN_NUMS[r - 1]}</text>
+          <text x="17" y="37.5" text-anchor="middle" fill="#dc2626" font-size="14.5" font-weight="800" font-family="Songti SC, STSong, serif">萬</text>
+        `;
+      } else if (s === 1) {
+        const dot = (cx, cy, rad, col) =>
+          `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" /><circle cx="${cx}" cy="${cy}" r="${rad * 0.42}" fill="none" stroke="#fcfaf5" stroke-width="1" />`;
+        if (r === 1) {
+          inner = `<circle cx="17" cy="23" r="9.5" fill="#dc2626" /><circle cx="17" cy="23" r="6" fill="none" stroke="#fcfaf5" stroke-width="1.3" /><circle cx="17" cy="23" r="2.8" fill="#059669" />`;
+        } else if (r === 2) {
+          inner = dot(17, 13, 5.8, '#059669') + dot(17, 33, 5.8, '#2563eb');
+        } else if (r === 3) {
+          inner = dot(10, 11, 4.8, '#059669') + dot(17, 23, 4.8, '#dc2626') + dot(24, 35, 4.8, '#2563eb');
+        } else if (r === 4) {
+          inner = dot(11, 14, 4.8, '#2563eb') + dot(23, 14, 4.8, '#059669') + dot(11, 32, 4.8, '#059669') + dot(23, 32, 4.8, '#2563eb');
+        } else if (r === 5) {
+          inner = dot(10.5, 13, 4.4, '#2563eb') + dot(23.5, 13, 4.4, '#059669') + dot(17, 23, 4.4, '#dc2626') + dot(10.5, 33, 4.4, '#059669') + dot(23.5, 33, 4.4, '#2563eb');
+        } else if (r === 6) {
+          inner = dot(11, 12, 4.2, '#059669') + dot(23, 12, 4.2, '#059669') +
+                  dot(11, 24.5, 4.2, '#dc2626') + dot(23, 24.5, 4.2, '#dc2626') +
+                  dot(11, 35, 4.2, '#dc2626') + dot(23, 35, 4.2, '#dc2626');
+        } else if (r === 7) {
+          inner = dot(9, 10, 3.8, '#059669') + dot(17, 14.5, 3.8, '#059669') + dot(25, 19, 3.8, '#059669') +
+                  dot(11, 28, 3.9, '#dc2626') + dot(23, 28, 3.9, '#dc2626') +
+                  dot(11, 37, 3.9, '#dc2626') + dot(23, 37, 3.9, '#dc2626');
+        } else if (r === 8) {
+          for (const y of [9.5, 18.5, 27.5, 36.5]) {
+            inner += dot(11, y, 3.7, '#2563eb') + dot(23, y, 3.7, '#2563eb');
+          }
+        } else if (r === 9) {
+          for (const x of [8.5, 17, 25.5]) {
+            inner += dot(x, 11, 3.6, '#059669') + dot(x, 23, 3.6, '#dc2626') + dot(x, 35, 3.6, '#2563eb');
+          }
+        }
+      } else {
+        const stick = (x, y, len, col) =>
+          `<rect x="${x - 2}" y="${y - len / 2}" width="4" height="${len}" rx="1.6" fill="${col}" /><line x1="${x - 2}" y1="${y}" x2="${x + 2}" y2="${y}" stroke="#fcfaf5" stroke-width="1.1" />`;
+        if (r === 1) {
+          inner = `
+            <circle cx="18" cy="14" r="4.5" fill="#059669" />
+            <path d="M15 10 L18 7 L20 10 Z" fill="#dc2626" />
+            <polygon points="22,13 26,14.5 22,16" fill="#d97706" />
+            <circle cx="19.2" cy="13.5" r="1" fill="#fcfaf5" />
+            <ellipse cx="16" cy="25.5" rx="6.5" ry="8" fill="#059669" />
+            <path d="M12 22 Q16 26 19 21" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M12 32 L9 38 M16 33 L15 39 M19 32 L21 38" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" />
+          `;
+        } else if (r === 2) {
+          inner = stick(17, 14, 13, '#059669') + stick(17, 32, 13, '#059669');
+        } else if (r === 3) {
+          inner = stick(17, 14, 13, '#059669') + stick(11, 32, 13, '#059669') + stick(23, 32, 13, '#059669');
+        } else if (r === 4) {
+          inner = stick(11, 14, 13, '#059669') + stick(23, 14, 13, '#059669') + stick(11, 32, 13, '#059669') + stick(23, 32, 13, '#059669');
+        } else if (r === 5) {
+          inner = stick(9.5, 14, 13, '#059669') + stick(24.5, 14, 13, '#059669') + stick(17, 23, 13, '#dc2626') + stick(9.5, 32, 13, '#059669') + stick(24.5, 32, 13, '#059669');
+        } else if (r === 6) {
+          for (const x of [9.5, 17, 24.5]) {
+            inner += stick(x, 14, 13, '#059669') + stick(x, 32, 13, '#059669');
+          }
+        } else if (r === 7) {
+          inner = stick(17, 9.5, 9.5, '#dc2626');
+          for (const x of [9.5, 17, 24.5]) {
+            inner += stick(x, 22, 10, '#059669') + stick(x, 35, 10, '#059669');
+          }
+        } else if (r === 8) {
+          inner = stick(8.5, 14, 12, '#059669') + stick(25.5, 14, 12, '#059669') +
+                  `<path d="M12.5 8.5 L17 19.5 L21.5 8.5" fill="none" stroke="#059669" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+                  stick(8.5, 32, 12, '#2563eb') + stick(25.5, 32, 12, '#2563eb') +
+                  `<path d="M12.5 37.5 L17 26.5 L21.5 37.5" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (r === 9) {
+          for (const x of [9.5, 17, 24.5]) {
+            const col = x === 17 ? '#dc2626' : '#059669';
+            inner += stick(x, 10, 10, col) + stick(x, 23, 10, col) + stick(x, 36, 10, col);
+          }
+        }
+      }
+
+      return `<svg viewBox="0 0 34 46" aria-label="${tileName(idx)}">
+        <rect x="0.5" y="0.5" width="33" height="45" rx="4.5" fill="#d4cbbd" stroke="#b0a593" stroke-width="0.9" />
+        <rect x="0.5" y="0.5" width="33" height="42.5" rx="4" fill="#fcfaf5" stroke="#e2dbce" stroke-width="0.7" />
+        ${inner}
+      </svg>`;
+    }
+
+    // --- Solver ---
+    function findSuitMelds(c, suitOffset) {
+      let i = 0;
+      while (i < 9 && c[i] === 0) i++;
+      if (i === 9) return [];
+      if (c[i] >= 3) {
+        c[i] -= 3;
+        const sub = findSuitMelds(c, suitOffset);
+        c[i] += 3;
+        if (sub !== null) {
+          const t = suitOffset + i;
+          return [[t, t, t], ...sub];
+        }
+      }
+      if (i <= 6 && c[i + 1] > 0 && c[i + 2] > 0) {
+        c[i]--; c[i + 1]--; c[i + 2]--;
+        const sub = findSuitMelds(c, suitOffset);
+        c[i]++; c[i + 1]++; c[i + 2]++;
+        if (sub !== null) {
+          const t = suitOffset + i;
+          return [[t, t + 1, t + 2], ...sub];
+        }
+      }
+      return null;
+    }
+
+    function solveStandard(totalCounts) {
+      for (let p = 0; p < 27; p++) {
+        if (totalCounts[p] >= 2) {
+          totalCounts[p] -= 2;
+          let ok = true;
+          const allMelds = [];
+          for (let s = 0; s < 3; s++) {
+            const slice = totalCounts.slice(s * 9, s * 9 + 9);
+            const melds = findSuitMelds(slice, s * 9);
+            if (melds === null) { ok = false; break; }
+            allMelds.push(...melds);
+          }
+          totalCounts[p] += 2;
+          if (ok) return { pair: [p, p], melds: allMelds };
+        }
+      }
+      return null;
+    }
+
+    function solveSevenPairs(totalCounts, totalLen) {
+      if (totalLen !== 14) return null;
+      let dragonCount = 0;
+      const pairs = [];
+      for (let i = 0; i < 27; i++) {
+        if (totalCounts[i] % 2 !== 0) return null;
+        if (totalCounts[i] === 2) pairs.push([i, i]);
+        if (totalCounts[i] === 4) {
+          dragonCount++;
+          pairs.push([i, i, i, i]);
+        }
+      }
+      return { dragonCount, pairs };
+    }
+
+    function computeAllWaits(hand) {
+      const counts = new Array(27).fill(0);
+      const suitsUsed = new Set();
+      for (const t of hand) {
+        counts[t]++;
+        suitsUsed.add(Math.floor(t / 9));
+      }
+      const waits = new Map();
+      if (suitsUsed.size > 2) return waits;
+
+      for (let cand = 0; cand < 27; cand++) {
+        if (counts[cand] >= 4) continue;
+        const candSuit = Math.floor(cand / 9);
+        if (suitsUsed.size === 2 && !suitsUsed.has(candSuit)) continue;
+
+        counts[cand]++;
+        const std = solveStandard(counts);
+        const sp = solveSevenPairs(counts, hand.length + 1);
+        counts[cand]--;
+
+        if (std || sp) {
+          let label = '';
+          if (std && sp) {
+            label = sp.dragonCount > 0 ? '平胡 / 龙七对双算' : '平胡 / 七对双算';
+          } else if (sp) {
+            label = sp.dragonCount > 0 ? '龙七对' : '七对';
+          } else {
+            label = '平胡';
+          }
+          waits.set(cand, { type: label, std, sp, remain: 4 - counts[cand] });
+        }
+      }
+      return waits;
+    }
+
+    function maxAdjacentGap(hand) {
+      let maxGap = 0;
+      for (let i = 1; i < hand.length; i++) {
+        if (Math.floor(hand[i] / 9) === Math.floor(hand[i - 1] / 9)) {
+          maxGap = Math.max(maxGap, hand[i] - hand[i - 1]);
+        }
+      }
+      return maxGap;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function addRandomMeld(counts, suit, minR, maxR) {
+      if (Math.random() < 0.35) {
+        const r = randInt(minR, maxR);
+        const idx = suit * 9 + r;
+        if (counts[idx] + 3 > 4) return false;
+        counts[idx] += 3;
+        return true;
+      } else {
+        const r = randInt(minR, Math.min(maxR, 6));
+        const idx = suit * 9 + r;
+        if (counts[idx] + 1 > 4 || counts[idx + 1] + 1 > 4 || counts[idx + 2] + 1 > 4) return false;
+        counts[idx]++; counts[idx + 1]++; counts[idx + 2]++;
+        return true;
+      }
+    }
+
+    function countsToHand(counts) {
+      const arr = [];
+      for (let i = 0; i < 27; i++) {
+        for (let k = 0; k < counts[i]; k++) arr.push(i);
+      }
+      return arr;
+    }
+
+    function generatePuzzle(mode) {
+      for (let attempt = 0; attempt < 350; attempt++) {
+        if (mode === '7' || mode === '10' || mode === '13pure') {
+          const targetLen = mode === '7' ? 7 : mode === '10' ? 10 : 13;
+          const numMelds = (targetLen - 1) / 3;
+          const minWaits = mode === '7' ? 3 : mode === '10' ? 3 : 4;
+          const suit = randInt(0, 2);
+          const counts = new Array(27).fill(0);
+
+          const winStart = randInt(0, mode === '7' ? 3 : 1);
+          const winEnd = Math.min(8, winStart + (mode === '7' ? 5 : 7));
+
+          counts[suit * 9 + randInt(winStart, winEnd)] += 2;
+
+          let ok = true;
+          for (let m = 0; m < numMelds; m++) {
+            if (!addRandomMeld(counts, suit, winStart, winEnd)) { ok = false; break; }
+          }
+          if (!ok) continue;
+
+          const uniqueTiles = [...new Set(countsToHand(counts))];
+          counts[uniqueTiles[randInt(0, uniqueTiles.length - 1)]]--;
+          const hand = countsToHand(counts);
+
+          if ((mode === '7' || mode === '10') && maxAdjacentGap(hand) > 2) continue;
+
+          const waits = computeAllWaits(hand);
+          if (waits.size >= minWaits) {
+            return { hand, activeSuits: [suit], missingSuit: null, waits };
+          }
+        } else {
+          const missingSuit = randInt(0, 2);
+          const suits = [0, 1, 2].filter(s => s !== missingSuit);
+          const [s1, s2] = Math.random() < 0.5 ? suits : [suits[1], suits[0]];
+          const counts = new Array(27).fill(0);
+          const roll = Math.random();
+
+          if (roll < 0.24) {
+            let pairsLeft = 7, ok = true;
+            while (pairsLeft > 0) {
+              const useDragon = pairsLeft >= 2 && Math.random() < 0.28;
+              const s = Math.random() < 0.6 ? s1 : s2;
+              const idx = s * 9 + randInt(0, 8);
+              if (useDragon && counts[idx] === 0) {
+                counts[idx] = 4; pairsLeft -= 2;
+              } else if (counts[idx] <= 2) {
+                counts[idx] += 2; pairsLeft -= 1;
+              } else { ok = false; break; }
+            }
+            if (!ok) continue;
+            const dropList = [...new Set(countsToHand(counts))];
+            counts[dropList[randInt(0, dropList.length - 1)]]--;
+            const hand = countsToHand(counts);
+            if (new Set(hand.map(t => Math.floor(t / 9))).size < 2) continue;
+            const waits = computeAllWaits(hand);
+            if (waits.size >= 1) {
+              return { hand, activeSuits: suits.sort((a, b) => a - b), missingSuit, waits };
+            }
+          } else if (roll < 0.68) {
+            const w1 = randInt(0, 3), w2 = randInt(0, 3);
+            let ok = true;
+            if (!addRandomMeld(counts, s1, w1, Math.min(8, w1 + 4))) ok = false;
+            if (!addRandomMeld(counts, s1, w1, Math.min(8, w1 + 4))) ok = false;
+            counts[s2 * 9 + randInt(w2, Math.min(8, w2 + 5))] += 2;
+            if (!addRandomMeld(counts, s2, w2, Math.min(8, w2 + 5))) ok = false;
+            if (!addRandomMeld(counts, s2, w2, Math.min(8, w2 + 5))) ok = false;
+            if (!ok) continue;
+
+            const s1Tiles = [];
+            for (let r = 0; r < 9; r++) if (counts[s1 * 9 + r] > 0) s1Tiles.push(s1 * 9 + r);
+            if (!s1Tiles.length) continue;
+            counts[s1Tiles[randInt(0, s1Tiles.length - 1)]]--;
+            const hand = countsToHand(counts);
+            const waits = computeAllWaits(hand);
+            const waitSuits = new Set([...waits.keys()].map(t => Math.floor(t / 9)));
+            if (waits.size >= 3 && waitSuits.size === 2) {
+              return { hand, activeSuits: suits.sort((a, b) => a - b), missingSuit, waits };
+            }
+          } else {
+            const subIsPair = Math.random() < 0.5;
+            const w1 = randInt(0, 2);
+            let ok = true;
+            if (subIsPair) {
+              counts[s2 * 9 + randInt(0, 8)] += 2;
+              for (let m = 0; m < 4; m++) {
+                if (!addRandomMeld(counts, s1, w1, Math.min(8, w1 + 6))) { ok = false; break; }
+              }
+            } else {
+              counts[s2 * 9 + randInt(0, 8)] += 3;
+              counts[s1 * 9 + randInt(w1, Math.min(8, w1 + 6))] += 2;
+              for (let m = 0; m < 3; m++) {
+                if (!addRandomMeld(counts, s1, w1, Math.min(8, w1 + 6))) { ok = false; break; }
+              }
+            }
+            if (!ok) continue;
+            const s1Tiles = [];
+            for (let r = 0; r < 9; r++) if (counts[s1 * 9 + r] > 0) s1Tiles.push(s1 * 9 + r);
+            counts[s1Tiles[randInt(0, s1Tiles.length - 1)]]--;
+            const hand = countsToHand(counts);
+            const waits = computeAllWaits(hand);
+            if (waits.size >= 4) {
+              return { hand, activeSuits: suits.sort((a, b) => a - b), missingSuit, waits };
+            }
+          }
+        }
+      }
+      const fb = [1, 1, 1, 2, 3, 4, 5];
+      return { hand: fb, activeSuits: [0], missingSuit: null, waits: computeAllWaits(fb) };
+    }
+
+    // --- Timer Loop ---
+    function stopTimer() {
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+    }
+
+    function tickTimer() {
+      if (state.submitted || !persisted.timerOn) return;
+      state.elapsedSec = (performance.now() - state.startTime) / 1000;
+      updateTimerDOM();
+      state.rafId = requestAnimationFrame(tickTimer);
+    }
+
+    function updateTimerDOM() {
+      const tText = document.getElementById('timer-text');
+      const tWrap = document.getElementById('timer-bar-wrap');
+      const tBar = document.getElementById('timer-bar');
+      const btn = document.getElementById('timer-toggle');
+
+      btn.textContent = persisted.timerOn ? '⏱ 限时开' : '⏱ 限时关';
+      btn.classList.toggle('active', persisted.timerOn);
+
+      if (!persisted.timerOn) {
+        tText.textContent = '';
+        tWrap.classList.add('hidden');
+        return;
+      }
+      tWrap.classList.remove('hidden');
+      const target = TIME_TARGETS[state.mode] || 5.0;
+      const sec = state.elapsedSec;
+      tText.textContent = `${sec.toFixed(1)}s / ${target.toFixed(0)}s`;
+
+      const pct = Math.max(0, Math.min(100, (1 - sec / target) * 100));
+      tBar.style.width = `${pct}%`;
+      if (sec <= target * 0.65) {
+        tBar.style.backgroundColor = '#34d399';
+      } else if (sec <= target) {
+        tBar.style.backgroundColor = '#fbbf24';
+      } else {
+        tBar.style.backgroundColor = '#f87171';
+      }
+    }
+
+    function startNewRound(newMode = state.mode) {
+      stopTimer();
+      state.mode = newMode;
+      const puz = generatePuzzle(newMode);
+      state.hand = puz.hand;
+      state.counts = new Array(27).fill(0);
+      for (const t of puz.hand) state.counts[t]++;
+      state.activeSuits = puz.activeSuits;
+      state.missingSuit = puz.missingSuit;
+      state.waits = puz.waits;
+      state.selected = new Set();
+      state.submitted = false;
+      state.hintShown = false;
+      state.activeInspectTile = null;
+      state.startTime = performance.now();
+      state.elapsedSec = 0;
+
+      renderAll();
+      if (persisted.timerOn) {
+        state.rafId = requestAnimationFrame(tickTimer);
+      }
+    }
+
+    function renderAll() {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === state.mode);
+      });
+
+      document.getElementById('mode-desc').textContent = MODE_LABELS[state.mode];
+      document.getElementById('stat-streak').textContent = persisted.streak;
+      document.getElementById('stat-best').textContent = persisted.best;
+      document.getElementById('stat-rate').textContent = `正确率 ${persisted.ok}/${persisted.total}`;
+
+      const dq = document.getElementById('dingque-badge');
+      if (state.missingSuit !== null) {
+        dq.textContent = `定缺 ${SUITS[state.missingSuit].name}`;
+        dq.classList.remove('hidden');
+      } else {
+        dq.classList.add('hidden');
+      }
+
+      updateTimerDOM();
+
+      // Hand row
+      const handEl = document.getElementById('hand-container');
+      handEl.innerHTML = '';
+      state.hand.forEach((t, idx) => {
+        const prevSuit = idx > 0 ? Math.floor(state.hand[idx - 1] / 9) : Math.floor(t / 9);
+        const curSuit = Math.floor(t / 9);
+        const div = document.createElement('div');
+        div.className = 'hand-tile' + (curSuit !== prevSuit ? ' suit-gap' : '');
+        div.innerHTML = renderTileSVG(t);
+        handEl.appendChild(div);
+      });
+
+      // Hint banner
+      const hintEl = document.getElementById('hint-text');
+      if (state.hintShown) {
+        const totalRem = [...state.waits.values()].reduce((a, w) => a + w.remain, 0);
+        hintEl.textContent = `💡 本题共 ${state.waits.size} 口叫（牌山合计剩 ${totalRem} 张）`;
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      // Picker prompt
+      document.getElementById('picker-prompt').textContent = state.submitted
+        ? '点击标色麻将牌查看对应胡牌拆解：'
+        : `点选所有下叫的牌（已选 ${state.selected.size} 张）：`;
+
+      // Picker grid
+      const pickerEl = document.getElementById('picker-container');
+      pickerEl.innerHTML = '';
+      for (const s of state.activeSuits) {
+        const row = document.createElement('div');
+        row.className = 'picker-suit-row';
+        for (let r = 0; r < 9; r++) {
+          const idx = s * 9 + r;
+          const exhausted = state.counts[idx] === 4;
+          const isSel = state.selected.has(idx);
+          const isWait = state.waits.has(idx);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'pick-btn';
+          let labelText = `${r + 1}${SUITS[s].name}`;
+
+          if (!state.submitted) {
+            if (exhausted) {
+              cls += ' exhausted';
+              labelText = '绝张';
+            } else if (isSel) {
+              cls += ' selected';
+            }
+          } else {
+            if (isWait && isSel) {
+              cls += ' res-hit';
+              labelText = '✓选对';
+            } else if (isWait && !isSel) {
+              cls += ' res-miss';
+              labelText = '漏叫';
+            } else if (!isWait && isSel) {
+              cls += ' res-wrong';
+              labelText = '✗错选';
+            } else {
+              cls += ' res-dim';
+            }
+          }
+
+          btn.className = cls;
+          btn.innerHTML = `${renderTileSVG(idx)}<span class="pick-label">${labelText}</span>`;
+          btn.addEventListener('click', () => {
+            if (!state.submitted) {
+              if (exhausted) return;
+              if (state.selected.has(idx)) state.selected.delete(idx);
+              else state.selected.add(idx);
+              renderAll();
+            } else if (isWait) {
+              state.activeInspectTile = idx;
+              renderExplain();
+            }
+          });
+          row.appendChild(btn);
+        }
+        pickerEl.appendChild(row);
+      }
+
+      // Main button switches from "提交核对" to "下一题 →" right in thumb zone!
+      const mainBtn = document.getElementById('main-action-btn');
+      mainBtn.textContent = state.submitted ? '下一题 →' : '提交核对';
+
+      const expCard = document.getElementById('explain-card');
+      if (!state.submitted) {
+        expCard.classList.add('hidden');
+      } else {
+        expCard.classList.remove('hidden');
+        renderExplain();
+      }
+    }
+
+    function formatGroup(tiles) {
+      return '[' + tiles.map(tileName).join(' ') + ']';
+    }
+
+    function renderExplain() {
+      let missed = 0, wrong = 0;
+      for (const w of state.waits.keys()) if (!state.selected.has(w)) missed++;
+      for (const s of state.selected) if (!state.waits.has(s)) wrong++;
+
+      const target = TIME_TARGETS[state.mode] || 5.0;
+      const timeTag = persisted.timerOn
+        ? `<span style="font-size:12px;color:var(--muted);font-weight:600;">用时 ${state.elapsedSec.toFixed(1)}s${state.elapsedSec <= target ? ' ⚡达标' : ''}</span>`
+        : '';
+
+      const vLine = document.getElementById('verdict-line');
+      if (missed === 0 && wrong === 0) {
+        vLine.className = 'verdict-line verdict-ok';
+        vLine.innerHTML = `<span>🎉 全对！共 ${state.waits.size} 口叫全部找齐</span>${timeTag}`;
+      } else {
+        const msg = [];
+        if (missed > 0) msg.push(`漏掉 ${missed} 口`);
+        if (wrong > 0) msg.push(`错选 ${wrong} 张`);
+        vLine.className = 'verdict-line verdict-warn';
+        vLine.innerHTML = `<span>⚠️ ${msg.join('，')}（正确共 ${state.waits.size} 口）</span>${timeTag}`;
+      }
+
+      if (state.activeInspectTile === null || !state.waits.has(state.activeInspectTile)) {
+        let firstMissed = null;
+        for (const k of state.waits.keys()) {
+          if (!state.selected.has(k)) { firstMissed = k; break; }
+        }
+        state.activeInspectTile = firstMissed !== null ? firstMissed : [...state.waits.keys()][0];
+      }
+
+      const pillsEl = document.getElementById('wait-pills');
+      pillsEl.innerHTML = '';
+      for (const [t] of state.waits.entries()) {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        const wasMissed = !state.selected.has(t);
+        pill.className = 'wait-pill' + (t === state.activeInspectTile ? ' active' : '');
+        pill.textContent = `${tileName(t)}${wasMissed ? ' (漏)' : ''}`;
+        pill.addEventListener('click', () => {
+          state.activeInspectTile = t;
+          renderExplain();
+        });
+        pillsEl.appendChild(pill);
+      }
+
+      const cur = state.activeInspectTile;
+      const info = state.waits.get(cur);
+      const detailEl = document.getElementById('decomp-detail');
+      if (info) {
+        const parts = [];
+        if (info.std) {
+          const mStr = info.std.melds.map(formatGroup).join(' ＋ ');
+          parts.push(`<div><b>平胡拆法：</b>将 ${formatGroup(info.std.pair)}${mStr ? ' ＋ ' + mStr : ''}</div>`);
+        }
+        if (info.sp) {
+          const title = info.sp.dragonCount > 0 ? '龙七对拆法' : '七对拆法';
+          parts.push(`<div><b>${title}：</b>${info.sp.pairs.map(formatGroup).join(' ')}</div>`);
+        }
+        detailEl.innerHTML = `
+          <div style="margin-bottom:4px;color:var(--muted);font-size:12px;">
+            摸 <b>${tileName(cur)}</b> · 牌山剩 ${info.remain} 张 · ${info.type}
+          </div>
+          ${parts.join('')}
+        `;
+      }
+    }
+
+    function submitAnswer() {
+      stopTimer();
+      state.elapsedSec = (performance.now() - state.startTime) / 1000;
+      state.submitted = true;
+      persisted.total++;
+      let missed = 0, wrong = 0;
+      for (const w of state.waits.keys()) if (!state.selected.has(w)) missed++;
+      for (const s of state.selected) if (!state.waits.has(s)) wrong++;
+
+      if (missed === 0 && wrong === 0) {
+        persisted.streak++;
+        persisted.ok++;
+        if (persisted.streak > persisted.best) persisted.best = persisted.streak;
+      } else {
+        persisted.streak = 0;
+      }
+      saveStats();
+      renderAll();
+    }
+
+    // Bindings
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.addEventListener('click', () => startNewRound(b.dataset.mode));
+    });
+
+    document.getElementById('main-action-btn').addEventListener('click', () => {
+      if (!state.submitted) submitAnswer();
+      else startNewRound(state.mode);
+    });
+
+    document.getElementById('hint-btn').addEventListener('click', () => {
+      state.hintShown = true;
+      renderAll();
+    });
+
+    document.getElementById('skip-btn').addEventListener('click', () => startNewRound(state.mode));
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      if (!state.submitted) {
+        state.selected.clear();
+        renderAll();
+      }
+    });
+
+    document.getElementById('timer-toggle').addEventListener('click', () => {
+      persisted.timerOn = !persisted.timerOn;
+      saveStats();
+      if (persisted.timerOn && !state.submitted) {
+        state.startTime = performance.now() - state.elapsedSec * 1000;
+        state.rafId = requestAnimationFrame(tickTimer);
+      } else {
+        stopTimer();
+      }
+      updateTimerDOM();
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('cm_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    document.getElementById('reset-stats').addEventListener('click', () => {
+      persisted.streak = 0;
+      persisted.best = 0;
+      persisted.ok = 0;
+      persisted.total = 0;
+      saveStats();
+      renderAll();
+    });
+
+    startNewRound('7');
+  </script>
+</body>
+</html>

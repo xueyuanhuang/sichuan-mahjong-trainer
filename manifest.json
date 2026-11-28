@@ -1,0 +1,17 @@
+{
+  "name": "川麻看下叫练习器",
+  "short_name": "川麻练叫",
+  "description": "四川麻将多面叫、清一色、跨门双将与龙七对看下叫专项训练工具",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f5132",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
